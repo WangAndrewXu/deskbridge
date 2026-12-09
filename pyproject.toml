@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deskbridge"
+version = "0.1.7"
+description = "Share a keyboard, mouse, clipboard, files, and windows between Windows and macOS"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Win32 (MS Windows)",
+    "Environment :: MacOS X",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Topic :: Desktop Environment",
+]
+dependencies = [
+    "cryptography>=42",
+    "pynput>=1.8.2,<2; sys_platform == 'win32'",
+    "pyobjc-framework-ApplicationServices>=8; sys_platform == 'darwin'",
+    "pyobjc-framework-Quartz>=8; sys_platform == 'darwin'",
+    "pyobjc-framework-ScreenCaptureKit>=10; sys_platform == 'darwin' and platform_release >= '23'",
+    "tkinterdnd2>=0.4,<1",
+    "Pillow>=12.1",
+    "psutil>=6,<9",
+    "windows-capture>=2.0.1,<3; sys_platform == 'win32' and platform_machine == 'AMD64'",
+]
+
+[project.scripts]
+deskbridge = "deskbridge.app:main"
+
+[project.urls]
+Repository = "https://github.com/WangAndrewXu/deskbridge"
+Issues = "https://github.com/WangAndrewXu/deskbridge/issues"
+
+[tool.setuptools.packages.find]
+include = ["deskbridge*"]
+
+[tool.setuptools.package-data]
+deskbridge = ["assets/deskbridge.ico", "assets/deskbridge.png"]
